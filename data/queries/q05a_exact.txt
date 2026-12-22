@@ -1,0 +1,1 @@
+I recently set up a new wifi router at home. The internet is a global network that connects millions of computers and devices around the world. Information travels across it in small pieces called packets. Routers forward the packets towards their destination along the best available path. The connection was slow at first but it works fine now.

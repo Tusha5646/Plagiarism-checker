@@ -1,0 +1,1 @@
+Millions of devices around the globe are linked together through the internet. Data is divided into small packets before it is sent. Every device has an IP address so the network knows where to deliver the packets. Names of websites are changed into numerical addresses by the domain name system. A lot of the traffic travels through fibre optic cables laid on the sea bed.

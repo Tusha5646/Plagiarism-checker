@@ -1,0 +1,1 @@
+Phones can now sort our photos by recognising the people in them. This works because programs study a huge number of sample pictures. After enough practice they can make good guesses about new pictures. Bad or very little data usually leads to poor results. Engineers keep some examples aside to check whether the program really works.

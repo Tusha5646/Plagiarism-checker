@@ -1,0 +1,1 @@
+Spam filters and product recommendations are common uses of this field. It is a part of AI where computers find patterns in data by themselves. A model changes its own settings by looking at examples, not by obeying rules a programmer wrote. When the model simply remembers its training set, it does badly on data it has not seen. That problem is called overfitting.
