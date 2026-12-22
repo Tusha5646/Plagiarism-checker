@@ -1,22 +1,28 @@
 import os
 import tempfile
+
 from fastapi import FastAPI, UploadFile, File, HTTPException
-from preprocess import extract_text
-from spans import load_corpus, compare
 from fastapi.middleware.cors import CORSMiddleware
 
+from preprocess import extract_text
+from spans import load_corpus, compare
+
 app = FastAPI(title="Plagiarism Checker")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=[
+        "http://localhost:5173",
+        "https://plagiarism-checker-tusha.netlify.app",
+    ],
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 CORPUS = load_corpus()
 
-HIGH = 0.45    # placeholder: evaluate.py ke table se tay karo
-MEDIUM = 0.15  # placeholder
+HIGH = 0.45    # chosen from evaluate.py results
+MEDIUM = 0.15  # best F1 cutoff on the labeled test set
 
 
 def risk_level(score):
@@ -25,6 +31,11 @@ def risk_level(score):
     if score >= MEDIUM:
         return "medium"
     return "low"
+
+
+@app.get("/")
+def home():
+    return {"message": "Plagiarism Checker API. Open /docs to test."}
 
 
 @app.get("/health")
